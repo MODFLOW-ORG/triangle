@@ -11180,8 +11180,9 @@ FILE *polyfile;
 
 {
 #ifdef TRILIBRARY
-  int vertexindex;
-  int attribindex;
+/* MODFLOW-ORG modification: size_t indices, for arrays of 2^31 or more.     */
+  size_t vertexindex;
+  size_t attribindex;
 #else /* not TRILIBRARY */
   FILE *elefile;
   FILE *areafile;
@@ -14151,8 +14152,9 @@ int numberofpointattribs;
   vertex vertexloop;
   REAL x, y;
   int i, j;
-  int coordindex;
-  int attribindex;
+/* MODFLOW-ORG modification: size_t indices, for arrays of 2^31 or more.     */
+  size_t coordindex;
+  size_t attribindex;
 
   m->invertices = numberofpoints;
   m->mesh_dim = 2;
@@ -14402,8 +14404,9 @@ char **argv;
   REAL *plist;
   REAL *palist;
   int *pmlist;
-  int coordindex;
-  int attribindex;
+/* MODFLOW-ORG modification: size_t indices, for arrays of 2^31 or more.     */
+  size_t coordindex;
+  size_t attribindex;
 #else /* not TRILIBRARY */
   FILE *outfile;
 #endif /* not TRILIBRARY */
@@ -14572,8 +14575,9 @@ char **argv;
 #ifdef TRILIBRARY
   int *tlist;
   REAL *talist;
-  int vertexindex;
-  int attribindex;
+/* MODFLOW-ORG modification: size_t indices, for arrays of 2^31 or more.     */
+  size_t vertexindex;
+  size_t attribindex;
 #else /* not TRILIBRARY */
   FILE *outfile;
 #endif /* not TRILIBRARY */
@@ -14719,7 +14723,8 @@ char **argv;
 #ifdef TRILIBRARY
   int *slist;
   int *smlist;
-  int index;
+/* MODFLOW-ORG modification: size_t indices, for arrays of 2^31 or more.     */
+  size_t index;
 #else /* not TRILIBRARY */
   FILE *outfile;
   long holenumber, regionnumber;
@@ -14859,7 +14864,8 @@ char **argv;
 #ifdef TRILIBRARY
   int *elist;
   int *emlist;
-  int index;
+/* MODFLOW-ORG modification: size_t indices, for arrays of 2^31 or more.     */
+  size_t index;
 #else /* not TRILIBRARY */
   FILE *outfile;
 #endif /* not TRILIBRARY */
@@ -15022,8 +15028,9 @@ char **argv;
   REAL *palist;
   int *elist;
   REAL *normlist;
-  int coordindex;
-  int attribindex;
+/* MODFLOW-ORG modification: size_t indices, for arrays of 2^31 or more.     */
+  size_t coordindex;
+  size_t attribindex;
 #else /* not TRILIBRARY */
   FILE *outfile;
 #endif /* not TRILIBRARY */
@@ -15223,7 +15230,8 @@ char **argv;
 {
 #ifdef TRILIBRARY
   int *nlist;
-  int index;
+/* MODFLOW-ORG modification: size_t indices, for arrays of 2^31 or more.     */
+  size_t index;
 #else /* not TRILIBRARY */
   FILE *outfile;
 #endif /* not TRILIBRARY */
