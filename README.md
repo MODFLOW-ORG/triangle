@@ -30,6 +30,7 @@ The macOS release requires macOS 15 or later. Building on an older macOS has not
 - **ARM (#25):** `INEXACT` is defined as `volatile` on ARM so that the exact-arithmetic predicates are not compiled into fused multiply-add instructions.
 - **Library errors (#37):** in the library build (`TRILIBRARY`), `triexit()` calls a handler before `exit()`, so that `triangulate_status()` can return the error to the caller instead of ending the program.
 - **Exact arithmetic (#63):** `fast_expansion_sum_zeroelim()` reads the next term of each expansion only while its index is below the length, so it no longer reads one element past the end of an array, a value it never used; meshes are unchanged.
+- **Large allocations (#65):** `trimalloc()` takes a `size_t`, and its callers compute their sizes in `size_t`, so an allocation of 4 GB or more, as of the triangles of more than about 33 million input vertices, is not cut short; `getvertex()` and the sampling in `locate()` compute their offsets into a block in `size_t`, so a vertex or triangle 4 GB or more into its block is found.
 - **Library messages (#61):** in the library build, `printf` is defined as `triangle_printf()`, which prints Triangle's messages and keeps them for `triangle_messages()`.
 
 ## Library

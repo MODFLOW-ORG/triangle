@@ -1,0 +1,2 @@
+section = "fixes"
+description = "Triangle crashed, or wrote past the end of its memory, when one of its allocations was 4 GB or more, as when it triangulates more than about 33 million input vertices or writes more than about 268 million vertices (#65). Allocation sizes are now computed in size_t, so a large mesh is built in full or fails with \"Out of memory\"."
