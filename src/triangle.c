@@ -1453,9 +1453,9 @@ int status;
   exit(status);
 }
 
-/* MODFLOW-ORG modification: trimalloc() takes a size_t, and its callers    */
-/*   compute their sizes in size_t, so an allocation of 4 GB or more is not   */
-/*   cut short.                                                               */
+/* MODFLOW-ORG modification: trimalloc() takes a size_t, and its callers     */
+/*   compute their sizes in size_t, so an allocation of 4 GB or more is not  */
+/*   cut short.                                                              */
 
 #ifdef ANSI_DECLARATORS
 VOID *trimalloc(size_t size)
@@ -10477,7 +10477,8 @@ struct event **freeevents;
   maxevents = (3 * m->invertices) / 2;
   *eventheap = (struct event **) trimalloc((size_t) maxevents *
                                            sizeof(struct event *));
-  *events = (struct event *) trimalloc((size_t) maxevents * sizeof(struct event));
+  *events = (struct event *) trimalloc((size_t) maxevents *
+                                       sizeof(struct event));
   traversalinit(&m->vertices);
   for (i = 0; i < m->invertices; i++) {
     thisvertex = vertextraverse(m);
