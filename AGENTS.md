@@ -60,9 +60,9 @@ Run from the project root. Pixi is the canonical workflow and matches CI.
   define `INEXACT` as `volatile` on ARM (#25), and, in the library build,
   call an error handler from `triexit()` (#37) and send `printf` to
   `triangle_printf()` (#61), bound the reads of
-  `fast_expansion_sum_zeroelim()` (#63), and size allocations in `size_t`
-  (#65). New library code goes in
-  `src/triangle_status.c`, not in `triangle.c`.
+  `fast_expansion_sum_zeroelim()` (#63), and compute allocation sizes, block
+  offsets, and library array indices in `size_t` (#65). New library code goes
+  in `src/triangle_status.c`, not in `triangle.c`.
 - **Floating point:** Triangle's robust predicates depend on IEEE double
   arithmetic without extended precision or contraction. The flags in
   `meson.build` (`-ffp-contract=off` and `-fexcess-precision=standard` for

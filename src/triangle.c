@@ -7775,12 +7775,9 @@ struct otri *searchtri;
 
     /* Choose `samplesleft' randomly sampled triangles in this block. */
     do {
-      /* MODFLOW-ORG modification: the offset is computed in size_t, so a */
-      /*   triangle 4 GB or more into its block can be sampled.           */
       sampletri.tri = (triangle *) (firsttri +
-                                    ((size_t) randomnation((unsigned int)
-                                                           population) *
-                                     (size_t) m->triangles.itembytes));
+                                    (randomnation((unsigned int) population) *
+                                     m->triangles.itembytes));
       if (!deadtri(sampletri.tri)) {
         org(sampletri, torg);
         dist = (searchpoint[0] - torg[0]) * (searchpoint[0] - torg[0]) +
