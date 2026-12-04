@@ -116,9 +116,11 @@ Run from the project root. Pixi is the canonical workflow and matches CI.
   one commit whose body lists every finding of the round, one line each:
   `fixed: <finding>` or `declined: <finding> (<reason>)`; a round with no
   fixes is recorded the same way in an empty commit
-  (`git commit --allow-empty`). Repeat until a review has no actionable
-  findings, at most three rounds for code changes and one for a pull
-  request that changes only documentation. The squash merge keeps every
+  (`git commit --allow-empty`). A finding names an issue as `issue 12`,
+  never `#12`, since GitHub reads `fixed: #12` anywhere in the merged
+  commit as closing #12. Repeat until a review has no actionable findings,
+  at most three rounds for code changes and one for a pull request that
+  changes only documentation. The squash merge keeps every
   commit message in the merged commit's body, so the record reaches the
   default branch; keep that setting. Post a pull request comment only for a
   finding the author can neither fix nor show to be wrong, which is left
