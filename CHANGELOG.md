@@ -3,6 +3,21 @@
 Changes in each release of MODFLOW-ORG/triangle, from the release note items in
 `changes/`. Releases before 1.6.1 are listed on the GitHub releases page.
 
+## 1.6.3 (2026-12-12)
+
+### New features
+
+- The library keeps the text Triangle prints during a call to `triangulate_status()`, such as the reason for an error, and `triangle_messages()` returns it (#61). `triangle_set_print()` stops the printing to standard output; the messages are still kept.
+
+### Fixes
+
+- Triangle crashed, or wrote past the end of its memory, when one of its allocations was 4 GB or more, as when it triangulates more than about 30 million input vertices (#65). Allocation sizes and array indices are now computed in size_t, so a mesh of hundreds of millions of vertices is built in full or fails with "Out of memory".
+- Triangle's exact arithmetic read one element past the end of an array in fast_expansion_sum_zeroelim(), a value it never used, which the address sanitizer reports as an error (#63). The read is removed; meshes are unchanged.
+
+### Build and distribution
+
+- The Windows executable and library (win64.zip) are built with the Intel compiler (icx), with strict floating point; earlier releases were built with Microsoft's compiler (MSVC) (#59). The meshes are the same, apart from rounding in the last digits of attribute values Triangle interpolates at new vertices.
+
 ## 1.6.2 (2026-11-23)
 
 ### Build and distribution
